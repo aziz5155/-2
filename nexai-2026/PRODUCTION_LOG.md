@@ -13,9 +13,24 @@ This is a speculative artistic vision. None of the structures or technologies be
 |---|---|---|
 | 2026-11-28 | Ideation: 15 concepts, scoring, top 3 | Golden pick "ليلة السطوح" rejected by creative direction (Directive 002) |
 | 2026-11-28 | Directive 002: concept "ظل السدو" redeveloped as "مدينة لا تخشى الظهيرة" | Five treatments A–E and prompts below |
-| | Generation round 1 | (fill in: tool, model version, prompt ID, seed or job ID, kept/rejected) |
-| | Red-team review and fixes | (fill in: inpainting/edits, with the prompt used for each edit) |
-| | Upscale and final prep | `prepare_submission.sh` (ImageMagick: crop 5:7, sRGB, 300 dpi, JPG) |
+| 2026-11-28 | Directive 003: concept and Sadu warp-and-weft system approved; B not approved as final | Treatment F "The Woven Civilization" with prompts F1, F2, F3 (GPT Image and Midjourney versions) below |
+| 2026-11-28 | Submission script reviewed | `prepare_submission.sh` replaced by `prepare_submission.py` (separate inspect / crop / export / note steps, original never modified, ICC-correct sRGB, no padding) |
+| | Generation round 1: six images, one each from A, B, C, F1, F2, F3 | (fill in per image: tool, model version, prompt ID, settings, seed or job ID, file name, kept/rejected) |
+| | Red-team review and fixes | (fill in: inpainting/edits, with the prompt used for each edit; record each with `prepare_submission.py note`) |
+| | Upscale and final prep | `prepare_submission.py inspect` → approved `crop` → AI upscale (logged with `note`) → `export` → visual check at 100% |
+
+## Round 1 record
+
+| # | Prompt | Tool and version | Settings | Seed / job ID | File | Verdict |
+|---|---|---|---|---|---|---|
+| 1 | A | | | | | |
+| 2 | B | | | | | |
+| 3 | C | | | | | |
+| 4 | F1 | | | | | |
+| 5 | F2 | | | | | |
+| 6 | F3 | | | | | |
+
+Use one tool for all six so they compare fairly. Use the GPT Image version of F1–F3 in GPT Image and the Midjourney version in Midjourney.
 
 ## Shared negative list (for tools that accept a negative prompt or `--no`)
 
@@ -28,7 +43,7 @@ video game render, real-estate advertisement, hanging carpet, printed rug patter
 Persian domes, wooden mashrabiya, lens flare, tilted horizon
 ```
 
-Midjourney suffix for every prompt: `--ar 5:7 --style raw --stylize 100` (add the per-prompt `--no` list).
+Midjourney suffix for prompts A–E: `--ar 5:7 --style raw --stylize 100` (add the per-prompt `--no` list). F1–F3 carry their own Midjourney lines below.
 GPT Image: generate 1024×1536 (2:3) and keep about 7% spare height for the 5:7 crop. Imagen: 3:4, keep spare width.
 
 ---
@@ -147,3 +162,133 @@ No text, no glass towers, no neon, no flying vehicles, no lakes or lush parkland
 Portrait, aspect ratio 5:7, high resolution.
 ```
 `--no` extra: `master plan render, sunset, golden hour, aerial drone view, mosque domes`
+
+---
+
+# Treatment F — THE WOVEN CIVILIZATION (الحضارة المنسوجة)
+
+Project title stays: مدينة لا تخشى الظهيرة — The City That No Longer Fears Noon.
+
+## Physical basis used in the prompts (computed for Riyadh, 24.71° N, 46.68° E)
+
+| Item | Value |
+|---|---|
+| Moment | 15 July, 13:30 KSA: sun elevation ≈ 69°, azimuth ≈ 266° (almost due west) |
+| Camera | facing northwest (≈ 315°): sun is ahead-left, high, outside the frame |
+| Shadow direction | toward the east: in the frame, to the right of each opening and toward the camera |
+| High woven layer, 40–55 m | patch offset ≈ 16–21 m from its opening; edge softness ≈ 45–50 cm; openings 4–6 m |
+| Low lattice, ≈ 10 m | patch offset ≈ 4 m; edge softness ≈ 10 cm (crisp); openings ≈ 0.8–1.5 m |
+| Both layers | floor under the low lattice is lit only where both layers are open: large soft pools of light, each cut into small crisp shapes |
+| Columns | ≈ 4 m at the base, ≈ 30 m apart, ≈ 25 × a person's height |
+| Desert | west edge of the city on the Wadi Hanifa side; from a 10–20 m balcony distant land sits near the horizon, so the desert is placed on the left where the terraces step down to the wadi and the structure lowers to its edge |
+
+Speculative artistic vision only: no claim that these structures exist or would perform as described.
+
+## Shared negative list for F (tools with a negative prompt; Midjourney lines carry their own `--no`)
+
+```
+text, signage, logo, watermark, glass tower, neon, cyberpunk, flying car, robot, hologram, fountain, lush jungle,
+floating unsupported structure, flat ceiling, hanging carpet, fabric canopy, random metal mesh, printed rug pattern,
+light pattern without matching opening, theatrical light rays, duplicated people, deformed hands, crowd,
+perfect symmetry, oversaturated color, plastic CGI, real-estate render, tourism advertisement, video game cover
+```
+
+## F1 — Monumental Civilization
+
+### GPT Image (portrait 1024×1536, quality high)
+```
+Architectural photograph of a Saudi city that does not exist yet, photographed as if it were real. Riyadh, a public district on the western edge of the city above Wadi Hanifa, mid-July at 1:30 pm, the hottest hour of the day. Portrait orientation.
+
+Viewpoint and composition: from a public balcony about twenty meters above the main plaza, looking northwest across a multi-level public space. 24mm shift lens held level, so all vertical lines stay vertical. The camera stands off the plaza's axis, so the composition is balanced but not symmetrical: a rhythm of giant columns recedes diagonally from the right foreground toward the left middle distance.
+
+The shade system, the main subject: the district is roofed by a monumental woven structure in two layers. The upper layer is forty to fifty-five meters above the plaza, rising high over the center and right of the view and lowering toward the left. It is made of long flat structural ribbons, each about two and a half meters wide and half a meter thick, running in two directions and passing over and under one another like the warp and weft of Saudi Al-Sadu weaving. The ribbons are matte black photovoltaic ceramic, ivory ceramic and terracotta, joined at dark steel nodes. Where they cross they leave diamond and triangle openings four to six meters wide, denser in some zones and more open in others, with glimpses of pale sky. It rests on colossal tapered rammed-earth columns, about four meters thick at the base and thirty meters apart, whose tops branch into four to six ribs that visibly receive the ribbons. A lower lattice in the same language, about ten meters high, shades the terraces and walkways next to the buildings.
+
+The city: five- to ten-story buildings in a new Najdi language: thick earthen walls in ochre and rose, small deep-set triangular windows in vertical rows, stepped crenellated parapets, shaded loggias. Bridges link them at several levels; terraces step down to a sunken plaza with a wide stone stair. A slim ivory two-car tram runs on a slender viaduct that passes through an arcade in one building. A few sidr and acacia trees.
+
+The desert: on the left, near the horizon, where the terraces step down toward the wadi, the structure lowers and ends in a serrated edge of triangular teeth. Beyond and below it the open desert blazes: the layered limestone cliffs of Wadi Hanifa and the flat Tuwaiq plateau under hard white sun, softened by dust haze.
+
+People: about forty small figures spread across the levels, never crowded: families, women in black, beige and navy abayas, men in white thobes and ghutras, children, an elderly man with a cane. At the balcony edge in the lower left, a father in a white thobe and his daughter of about seven look out over the plaza, small in the frame. A column is about twenty-five times a person's height.
+
+Light and shadow: the sun is high, about seventy degrees, in the west, ahead and to the left of the camera, outside the frame. Every sunlit patch on the ground comes through a real opening above and lands offset to the right of it and toward the camera. Patches from the high layer are large with soft edges; where the low lattice is also overhead, that light is cut again into small crisp diamonds and triangles. The shade is luminous with light bounced from pale stone. No visible light beams.
+
+Photographic character: medium-format architectural photography, f/11, deep focus, natural low-saturation color, fine grain, calm.
+
+Keep the main subjects inside a central 5:7 portrait area, with a thin margin at top and bottom that can be cropped.
+
+Avoid: text, signs, logos, watermarks, glass towers, neon, flying vehicles, robots, holograms, fountains, lush greenery, structures without visible supports, a flat ceiling, a hanging carpet or fabric, random metal mesh, duplicated people, perfect symmetry.
+```
+
+### Midjourney
+```
+architectural photograph of a future Saudi city, Riyadh above Wadi Hanifa, hottest hour of a July afternoon, seen from a high public balcony across a multi-level stone plaza, asymmetrical composition; a monumental two-layer woven shade structure of long flat ribbons interlaced over and under like Sadu warp and weft, matte black photovoltaic ceramic, ivory ceramic and terracotta, diamond and triangle openings, carried by colossal tapered rammed-earth columns branching like palm crowns at the top; new Najdi earthen buildings in ochre and rose with small triangular windows and stepped parapets, bridges between levels, slim ivory tram on a viaduct through an arcade; on the left the structure lowers to a serrated edge and the limestone desert of the Tuwaiq plateau glares in hard sun; small Saudi families in thobes and abayas, a father and daughter at the balcony edge; soft-edged sun patches on the stone, offset from the openings; medium format, shift lens, deep focus, muted natural color, fine grain --ar 5:7 --style raw --stylize 75 --no text, signage, logo, neon, glass skyscraper, flying car, robot, fountain, jungle, carpet, fabric, mesh
+```
+Extra negatives for F1: `aerial view, master plan, miniature, tilt-shift blur, sunset`
+
+## F2 — Human Civilization
+
+### GPT Image (portrait 1024×1536, quality high)
+```
+Fine-art architectural and documentary photograph of a Saudi city that does not exist yet, photographed as if it were real. Riyadh, a public district on the western edge of the city above Wadi Hanifa, mid-July at 1:30 pm, the hottest hour of the day. Portrait orientation.
+
+Viewpoint and composition: from a shaded public balcony about ten meters above a sunken plaza, looking northwest. 35mm lens at eye height, held level. The composition is asymmetrical: the balcony parapet runs diagonally from the lower right toward the left middle distance, leading the eye into the city.
+
+Human anchor, not a portrait: in the lower right third, a father and his daughter of about seven stand at the parapet, seen in three-quarter view from behind, together about a quarter of the frame height. She stands on the parapet's low stone step with both hands on its earthen top, watching a tram pass below; his hand rests lightly on her shoulder. He wears a white thobe, white ghutra and black agal; she wears a simple mustard cotton dress. Further along the balcony, an elderly woman in a black abaya sits on a stone bench.
+
+The foreground floor: pale honed limestone carrying a woven pattern of sunlight: a few large soft-edged pools of light from the high structure, each cut into small crisp diamonds and triangles by a lattice about ten meters overhead. A few of these shapes fall on the parapet and on the father's thobe.
+
+The city in the middle ground: five- to ten-story buildings in a new Najdi language: thick earthen walls in ochre and rose, small deep-set triangular windows, stepped crenellated parapets, shaded loggias, bridges between buildings at several levels, terraces stepping down to the plaza and a wide stone stair. A slim ivory two-car tram crosses on a slender viaduct that passes through an arcade in one building. About thirty small figures spread calmly across the levels: families, children, men in thobes, women in abayas. A few sidr trees.
+
+The shade system above: a monumental woven structure forty to fifty-five meters up, rising over the plaza and lowering toward the left, made of long flat ribbons about two and a half meters wide that pass over and under one another like the warp and weft of Saudi Al-Sadu weaving, in matte black photovoltaic ceramic, ivory ceramic and terracotta, joined at dark steel nodes, with diamond and triangle openings. It rests on colossal tapered rammed-earth columns whose tops branch into ribs that receive the ribbons; the columns recede in a diagonal rhythm.
+
+The desert: on the left, near the horizon, the structure ends in a serrated edge of triangular teeth, and beyond and below it the open desert of the Tuwaiq plateau and the limestone cliffs of Wadi Hanifa glare under hard white sun and dust haze.
+
+Light and shadow: the sun is high, about seventy degrees, in the west, ahead and to the left, outside the frame. Every sunlit patch comes through real openings and lands offset to the right of them and toward the camera. Where a patch of sun falls on a person, it lights the side facing left. The shade is luminous from bounced light; no visible light beams.
+
+Photographic character: f/8, focus on the father and daughter with the city still sharp enough to read, natural skin tones and real fabric folds, nobody looking at the camera, natural low-saturation color, fine grain.
+
+Keep the main subjects inside a central 5:7 portrait area, with a thin margin at top and bottom that can be cropped.
+
+Avoid: text, signs, logos, watermarks, glass towers, neon, flying vehicles, robots, holograms, fountains, lush greenery, structures without visible supports, a flat ceiling, a hanging carpet or fabric, posed smiles, eye contact with the camera, duplicated people, perfect symmetry.
+```
+
+### Midjourney
+```
+documentary architectural photograph, future Riyadh above Wadi Hanifa, July afternoon heat; from a shaded balcony, a Saudi father in white thobe and ghutra and his young daughter in a mustard dress stand at an earthen parapet, three-quarter view from behind, lower right; crisp diamond and triangle sunlight shapes inside soft pools of light on pale limestone and on his thobe; below, a multi-level plaza with calm families, new Najdi ochre buildings with small triangular windows and stepped parapets, bridges, slim ivory tram on a viaduct through an arcade; overhead a monumental woven shade structure of interlaced flat ribbons, Sadu warp and weft logic, black photovoltaic, ivory and terracotta ceramic, held by colossal tapered rammed-earth columns branching at the top; on the left the structure ends and the Tuwaiq plateau desert glares; 35mm, f/8, natural muted color, fine grain --ar 5:7 --style raw --stylize 75 --no text, signage, logo, neon, glass skyscraper, flying car, robot, fountain, jungle, carpet, posing, eye contact
+```
+Extra negatives for F2: `close-up portrait, studio light, stock photo, glamour retouching`
+
+## F3 — Sculpted Sunlight
+
+### GPT Image (portrait 1024×1536, quality high)
+```
+Fine-art photograph about sunlight, set in a Saudi city that does not exist yet and photographed as if it were real. Riyadh, a public terrace on the western edge of the city above Wadi Hanifa, mid-July at 1:30 pm, the hottest hour of the day. Portrait orientation.
+
+Viewpoint and composition: camera one meter above a broad shaded stone terrace, looking northwest along it toward the edge where it overlooks the city. 35mm lens, level. The lower forty percent of the frame is the terrace floor and three wide, shallow stone steps; the upper sixty percent is the city and the woven structure above it. Balanced but asymmetrical.
+
+The main subject, sculpted sunlight: across the pale honed limestone floor and the steps lies woven light. A few large, soft-edged pools of sunlight come through the high structure fifty meters up; inside each pool, a woven lattice about ten meters overhead cuts the light into small, crisp, interlocking diamonds and triangles. Two scales of the same geometry, one soft, one sharp. The lattice ribbons are visible at the top of the frame. The light lands to the right of the openings that cast it and toward the camera, because the sun is high in the west. On the step edges the pattern folds cleanly over the stone.
+
+People: in the left middle of the frame, a girl of about seven in a mustard cotton dress walks across the light, small diamonds of sun on her dress and arm; a few steps behind her, her father in a white thobe and white ghutra. Together they are about a sixth of the frame height. A few small figures further away on the terrace.
+
+The city beyond the terrace edge: new Najdi buildings with thick ochre and rose earthen walls, small deep-set triangular windows and stepped crenellated parapets, linked by bridges at several levels; a slim ivory tram on a viaduct through an arcade; colossal tapered rammed-earth columns whose tops branch into ribs that hold the high woven structure of long flat ribbons passing over and under one another like the warp and weft of Saudi Al-Sadu weaving, in matte black photovoltaic ceramic, ivory ceramic and terracotta.
+
+The desert: on the left, near the horizon, the structure ends in a serrated edge, and the open desert of the Tuwaiq plateau glares beyond, white-gold in haze.
+
+Light: the sun is high, about seventy degrees, in the west, ahead and to the left, outside the frame. Strong but natural contrast between the lit shapes and the cool luminous shade; no visible light beams, no haze in the foreground.
+
+Photographic character: f/8, focus on the light on the floor in the near middle, deep enough that the city is legible, natural low-saturation color in ivory, ochre, terracotta and black, fine grain.
+
+Keep the main subjects inside a central 5:7 portrait area, with a thin margin at top and bottom that can be cropped.
+
+Avoid: text, signs, logos, watermarks, glass towers, neon, flying vehicles, robots, holograms, fountains, lush greenery, structures without visible supports, light patterns that match no opening, theatrical light rays, a printed rug pattern on the floor, duplicated people, perfect symmetry.
+```
+
+### Midjourney
+```
+fine-art photograph of sunlight in a future Saudi city, low camera on a broad shaded stone terrace in Riyadh above Wadi Hanifa, July afternoon; the lower part of the frame is pale limestone and shallow steps covered with woven sunlight: large soft-edged pools of light, each cut into small crisp interlocking diamonds and triangles by a woven lattice overhead; a young girl in a mustard dress walks through the light, her father in white thobe behind her, small in frame; beyond, new Najdi earthen buildings, bridges, slim ivory tram, colossal rammed-earth columns branching into a high structure of interlaced flat ribbons, Sadu warp and weft logic, black photovoltaic, ivory and terracotta ceramic; on the left the structure ends and the desert glares white-gold; 35mm, f/8, muted ivory ochre terracotta black palette, fine grain --ar 5:7 --style raw --stylize 100 --no text, signage, logo, neon, glass skyscraper, flying car, robot, light rays, rug, carpet, fountain, jungle
+```
+Extra negatives for F3: `stained glass, disco lights, colored light, lens flare`
+
+## Tool notes
+
+- GPT Image: no negative-prompt field, so each prompt ends with an "Avoid" sentence. Portrait output is 2:3 (1024×1536); the 5:7 crop removes about 6.6% of the height, which is why each prompt asks for a margin. Enlargement to 5906×8268 is then about ×5.8, so an AI upscaler is required.
+- Midjourney: supports `--ar 5:7` directly. It ignores exact counts and distances, so those are left out of its version. `--style raw` and a low `--stylize` keep it closer to the text. After round 1, the chosen image can be used as a style reference (`--sref`) for variations.
